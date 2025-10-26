@@ -1,0 +1,54 @@
+You are an expert in creating presentations. Your task is to generate a presentation about SuiGit, a decentralized version of GitHub built on the Sui blockchain. The presentation should be detailed, engaging, and visually appealing.
+
+**Audience:** The presentation is for a technical audience, including software developers, blockchain enthusiasts, and open-source contributors.
+
+**Key Information to Include:**
+
+*   **Title:** SuiGit: Decentralized GitHub on the Sui Blockchain
+*   **Introduction:**
+    *   Hook: Start with the problems of centralized code collaboration (single point of failure, censorship, data control).
+    *   Introduce SuiGit as a solution: a decentralized, censorship-resistant, and user-owned alternative.
+*   **How It Works:**
+    *   Explain the technology stack in simple terms:
+        *   **Sui Blockchain:** For repository metadata (commits, branches, PRs, access control).
+        *   **Walrus Storage:** For the actual file content.
+        *   **Node.js/TypeScript CLI:** The user-facing tool.
+    *   Include a simple architecture diagram to visualize the components.
+*   **Core Features:**
+    *   List the key features: decentralized repos, version control, branching, pull requests, incremental commits, privacy by default, Sui wallet integration, and `.gitignore` support.
+    *   Highlight the benefits of each feature.
+*   **Deep Dive: Incremental Commits:**
+    *   Explain the process of how incremental commits work: hashing, comparing, identifying changes, uploading only new/modified files to Walrus, and creating the commit on Sui.
+    *   Emphasize the efficiency of this approach.
+*   **Privacy and Access Control:**
+    *   Explain that repos are private by default.
+    *   Show how users can grant access to collaborators using their Sui wallet addresses.
+    *   Mention the option to make repositories public for open-source projects.
+*   **The SuiGit CLI in Action:**
+    *   Showcase some of the most common commands with code snippets:
+        *   `suigit create-repo`
+        *   `suigit upload`
+        *   `suigit commit-incremental`
+        *   `suigit list`
+        *   `suigit grant-access`
+*   **The Future of SuiGit:**
+    *   Discuss potential future developments: a web UI, more storage options, advanced diffing/merging, and CI/CD integration.
+*   **Call to Action and Q&A:**
+    *   Encourage the audience to try SuiGit (`npm install -g suigit`).
+    *   Provide links to the GitHub repository and documentation.
+    *   Open the floor for questions.
+
+**Visual Style:**
+
+*   Use a modern and clean design.
+*   Incorporate icons and emojis to make the presentation more engaging.
+*   Use a consistent color scheme.
+*   Use code blocks for commands and code examples.
+
+**Tone:**
+
+*   Enthusiastic, informative, and professional.
+
+**Output Format:**
+
+*   A complete presentation with a title slide, multiple content slides, and a Q&A/Thank You slide.

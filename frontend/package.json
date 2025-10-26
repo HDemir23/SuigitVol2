@@ -1,6 +1,6 @@
 {
   "name": "suigit",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Decentralized GitHub on Sui blockchain with Walrus storage integration. Create and manage repositories, branches, and pull requests on-chain with fine-grained privacy control.",
   "type": "module",
   "main": "dist/cli.js",
