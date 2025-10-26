@@ -23,18 +23,19 @@ A fully decentralized GitHub alternative built on **Sui blockchain** with **Walr
 
 ## 🎯 The Problem We Solve
 
-| Traditional GitHub | SuiGit |
-|---|---|
-| ❌ Centralized (GitHub owns it) | ✅ Decentralized (You control it) |
-| ❌ Account can be locked/deleted | ✅ Self-custody of projects |
-| ❌ Terms of Service dictate rules | ✅ You own the rules |
-| ❌ Dependent on one company | ✅ No single point of failure |
-| ❌ Files on centralized servers | ✅ Files on decentralized Walrus |
-| ❌ Privacy concerns | ✅ Complete privacy control |
+| Traditional GitHub                | SuiGit                            |
+| --------------------------------- | --------------------------------- |
+| ❌ Centralized (GitHub owns it)   | ✅ Decentralized (You control it) |
+| ❌ Account can be locked/deleted  | ✅ Self-custody of projects       |
+| ❌ Terms of Service dictate rules | ✅ You own the rules              |
+| ❌ Dependent on one company       | ✅ No single point of failure     |
+| ❌ Files on centralized servers   | ✅ Files on decentralized Walrus  |
+| ❌ Privacy concerns               | ✅ Complete privacy control       |
 
 ## ✨ Features
 
 ### Core Functionality
+
 - **Decentralized Repositories** - Create and manage repos on Sui blockchain
 - **Walrus Storage** - Files stored in decentralized Walrus blob storage
 - **Version Control** - Commit history and file versioning
@@ -43,12 +44,14 @@ A fully decentralized GitHub alternative built on **Sui blockchain** with **Walr
 - **Incremental Commits** - Smart file change detection and upload only changed files
 
 ### Privacy & Security
+
 - **Private by Default** - All repositories are private by default
 - **Fine-grained Access Control** - Owner, collaborators, and custom access lists
 - **Grant/Revoke Access** - Control who can access private repositories
 - **Public Option** - Make repositories public when needed
 
 ### Developer Experience
+
 - **Interactive CLI Menu** - User-friendly menu when running without arguments
 - **Command Aliases** - Short aliases for common commands (`ls`, `push`, `get`, `branches`, `prs`)
 - **Input Validation** - Proper Sui object ID and parameter validation
@@ -61,6 +64,7 @@ A fully decentralized GitHub alternative built on **Sui blockchain** with **Walr
 ## 📦 Installation
 
 ### Prerequisites
+
 - **Node.js** 18+
 - **Sui CLI** installed and configured (with an active address in `~/.sui/sui_config/`)
 - **Walrus CLI** installed
@@ -73,7 +77,9 @@ Install SuiGit globally from npm:
 npm install -g suigit
 ```
 
+![image](images/image.png)
 Then use from anywhere:
+
 ```bash
 suigit create-repo
 suigit list
@@ -115,43 +121,61 @@ UPLOAD_RATE_LIMIT_PER_HOUR=50
 PRIVATE_KEY=suiprivkey1...
 ```
 
-
-
 ## 🚀 Quick Start
 
 ### Interactive Mode (Recommended - Easiest)
+
 ```bash
 suigit
 # Presents an interactive menu with all available operations
 ```
 
 ### Command Mode (for Scripting)
+
+![image](images/Create-Repo.png)
+
 ```bash
 # Create a repository
 suigit create-repo
+```
 
+![image](images/upload.png)
+
+```bash
 # Upload files
 suigit upload
+```
 
+![image](images/newBranch.png)
+
+```bash
 # Create a branch
 suigit create-branch
+```
 
+![image](images/image.png)
+
+```bash
 # Create and merge a pull request
 suigit create-pr
 suigit merge-pr
 ```
 
+````
 ### Using Aliases (Shortcuts)
+
 ```bash
 suigit ls              # List repositories
 suigit push            # Upload files
 suigit get             # Download files
 suigit branches        # Branch management
 suigit prs             # Pull request operations
-```
+````
 
 ### For Local Development
+
 If using `npm link` instead of global installation:
+
 ```bash
 npm run cli                    # Interactive menu
 npm run cli create-repo        # Create repo
@@ -163,6 +187,7 @@ npm run cli ls                 # List repos
 ### 🎬 Live Demo / Presentation Commands
 
 **Show what it can do:**
+
 ```bash
 suigit                      # Shows interactive menu with all options
 suigit list                 # Lists all your decentralized repos
@@ -174,85 +199,88 @@ suigit browse               # Browse repos and files interactively
 
 ### 📁 Repository Management
 
-| Command | Alias | What It Does | GitHub Comparison |
-|---------|-------|----|----|
-| `create-repo` | - | Create blockchain repo | Creates on-chain (immutable), private by default, no GitHub needed |
-| `list` | `ls` | List your repos | Shows blockchain repos, not GitHub servers |
-| `browse` | - | Interactive browser | Browse on-chain repos with full details |
-| `show <id>` | - | View repo details | Shows blockchain data: files, commits, branches on-chain |
+| Command       | Alias | What It Does           | GitHub Comparison                                                  |
+| ------------- | ----- | ---------------------- | ------------------------------------------------------------------ |
+| `create-repo` | -     | Create blockchain repo | Creates on-chain (immutable), private by default, no GitHub needed |
+| `list`        | `ls`  | List your repos        | Shows blockchain repos, not GitHub servers                         |
+| `browse`      | -     | Interactive browser    | Browse on-chain repos with full details                            |
+| `show <id>`   | -     | View repo details      | Shows blockchain data: files, commits, branches on-chain           |
 
 ---
 
 ### 📤 File Operations (Walrus Storage)
 
-| Command | Alias | What It Does | Difference from GitHub |
-|---------|-------|----|----|
-| `upload` | `push` | Upload files to repo | Files → Walrus (decentralized), blob ID → blockchain |
-| `download` | `get` | Download files | Retrieves from Walrus using blockchain blob IDs |
+| Command    | Alias  | What It Does         | Difference from GitHub                               |
+| ---------- | ------ | -------------------- | ---------------------------------------------------- |
+| `upload`   | `push` | Upload files to repo | Files → Walrus (decentralized), blob ID → blockchain |
+| `download` | `get`  | Download files       | Retrieves from Walrus using blockchain blob IDs      |
 
 ---
 
 ### 📝 Commits & Tracking
 
-| Command | What It Does | Why Different |
-|---------|----|----|
-| `commit` | Create manual commit | Recorded on blockchain (immutable) |
+| Command              | What It Does                  | Why Different                               |
+| -------------------- | ----------------------------- | ------------------------------------------- |
+| `commit`             | Create manual commit          | Recorded on blockchain (immutable)          |
 | `commit-incremental` | Smart commit with auto-detect | Only uploads changed files (cost efficient) |
 
 ---
 
 ### 🌿 Branch Management
 
-| Command | Alias | What It Does | Like Git But... |
-|---------|-------|----|----|
-| `create-branch` | `branches` | Create development branches | On blockchain (decentralized) |
-| `delete-branch` | - | Delete a branch | Immutable record of all branches |
+| Command         | Alias      | What It Does                | Like Git But...                  |
+| --------------- | ---------- | --------------------------- | -------------------------------- |
+| `create-branch` | `branches` | Create development branches | On blockchain (decentralized)    |
+| `delete-branch` | -          | Delete a branch             | Immutable record of all branches |
 
 ---
 
 ### 🔀 Pull Requests
 
-| Command | Alias | What It Does | Key Difference |
-|---------|-------|----|----|
-| `create-pr` | `prs` | Propose code changes | Recorded on blockchain forever |
-| `merge-pr` | - | Merge approved PR | On-chain transaction, provable proof |
-| `close-pr` | - | Close without merge | Immutable record of decision |
+| Command     | Alias | What It Does         | Key Difference                       |
+| ----------- | ----- | -------------------- | ------------------------------------ |
+| `create-pr` | `prs` | Propose code changes | Recorded on blockchain forever       |
+| `merge-pr`  | -     | Merge approved PR    | On-chain transaction, provable proof |
+| `close-pr`  | -     | Close without merge  | Immutable record of decision         |
 
 ---
 
 ### 🔐 Privacy & Access Control (Unique Feature!)
 
-| Command | What It Does | Why Special |
-|---------|----|----|
-| `set-public` | Make repo public | Anyone can view/download (no GitHub account needed) |
-| `set-private` | Make repo private | Only you and allowed wallets |
-| `grant-access` | Give wallet permission | Grant Sui wallet addresses (no email invites) |
-| `revoke-access` | Remove wallet permission | Instant revocation (no GitHub management) |
+| Command         | What It Does             | Why Special                                         |
+| --------------- | ------------------------ | --------------------------------------------------- |
+| `set-public`    | Make repo public         | Anyone can view/download (no GitHub account needed) |
+| `set-private`   | Make repo private        | Only you and allowed wallets                        |
+| `grant-access`  | Give wallet permission   | Grant Sui wallet addresses (no email invites)       |
+| `revoke-access` | Remove wallet permission | Instant revocation (no GitHub management)           |
 
 ## 🔐 Repository Privacy Model
 
 ### Default Behavior
+
 - **All repositories are created as PRIVATE**
 - Only the owner can initially access them
 - Use `set-public` to make accessible to everyone
 
 ### Private Repository Access Control
+
 1. **Owner** - Full access to all operations
 2. **Collaborators** - Can create branches and pull requests (if added)
 3. **Granted Access** - Custom users added via `grant-access`
 4. **Public** - Anyone can read/download (when set-public)
 
 ### Permission Matrix
-| Operation | Owner | Collaborators | Public |
-|-----------|-------|---------------|--------|
-| View/Download | ✅ | ✅ | ✅ |
-| Upload Files | ✅ | ✅ (if private) | ✅ |
-| Create Branch | ✅ | ✅ (if private) | ❌ |
-| Create PR | ✅ | ✅ (if private) | ❌ |
-| Merge PR | ✅ | ❌ | ❌ |
-| Delete Branch | ✅ | ❌ | ❌ |
-| Set Privacy | ✅ | ❌ | ❌ |
-| Grant Access | ✅ | ❌ | ❌ |
+
+| Operation     | Owner | Collaborators   | Public |
+| ------------- | ----- | --------------- | ------ |
+| View/Download | ✅    | ✅              | ✅     |
+| Upload Files  | ✅    | ✅ (if private) | ✅     |
+| Create Branch | ✅    | ✅ (if private) | ❌     |
+| Create PR     | ✅    | ✅ (if private) | ❌     |
+| Merge PR      | ✅    | ❌              | ❌     |
+| Delete Branch | ✅    | ❌              | ❌     |
+| Set Privacy   | ✅    | ❌              | ❌     |
+| Grant Access  | ✅    | ❌              | ❌     |
 
 ## 📁 Using .gitignore
 
@@ -292,6 +320,7 @@ See `.gitignore.example` for more patterns.
 ## 💡 Example Workflows
 
 ### Creating Your First Repository
+
 ```bash
 suigit
 → Select "Create a new repository"
@@ -301,6 +330,7 @@ suigit
 ```
 
 ### Collaborative Development
+
 ```bash
 # 1. Create repository (private by default)
 suigit create-repo
@@ -325,6 +355,7 @@ suigit set-public
 ```
 
 ### Uploading With .gitignore
+
 ```bash
 # Create .gitignore in project
 echo "*.log" > .gitignore
@@ -343,6 +374,7 @@ suigit upload
 ### How Workflows Compare
 
 **Traditional GitHub:**
+
 ```
 1. Create account on github.com
 2. GitHub controls your account & repos
@@ -352,6 +384,7 @@ suigit upload
 ```
 
 **SuiGit:**
+
 ```
 1. Use your existing Sui CLI wallet
 2. You control everything (self-custody)
@@ -362,41 +395,45 @@ suigit upload
 
 ### Key Differences Table
 
-| Aspect | GitHub | SuiGit |
-|--------|--------|--------|
-| **Control** | GitHub owns your repos | You own your repos |
-| **Account** | Email-based GitHub account | Sui wallet (crypto-native) |
-| **Storage** | GitHub servers (centralized) | Walrus + Sui (decentralized) |
-| **Privacy** | Terms of Service controlled | You control everything |
-| **Account Lock** | Can be suspended/deleted | Immutable blockchain record |
-| **Cost Model** | Free tier + paid plans | Gas costs on blockchain |
-| **Immutability** | Can delete repos/history | Permanent blockchain record |
-| **Permissions** | Email invites | Direct wallet addresses |
-| **Collaboration** | Through GitHub UI | Through wallet addresses |
+| Aspect            | GitHub                       | SuiGit                       |
+| ----------------- | ---------------------------- | ---------------------------- |
+| **Control**       | GitHub owns your repos       | You own your repos           |
+| **Account**       | Email-based GitHub account   | Sui wallet (crypto-native)   |
+| **Storage**       | GitHub servers (centralized) | Walrus + Sui (decentralized) |
+| **Privacy**       | Terms of Service controlled  | You control everything       |
+| **Account Lock**  | Can be suspended/deleted     | Immutable blockchain record  |
+| **Cost Model**    | Free tier + paid plans       | Gas costs on blockchain      |
+| **Immutability**  | Can delete repos/history     | Permanent blockchain record  |
+| **Permissions**   | Email invites                | Direct wallet addresses      |
+| **Collaboration** | Through GitHub UI            | Through wallet addresses     |
 
 ---
 
 ## 💼 Use Cases
 
 ### 🎯 For Individual Developers
+
 - **True Ownership** - Your code is yours forever
 - **No Platform Lock-in** - Leave anytime without losing history
 - **Privacy First** - Private repos are completely private
 - **Self-Sovereignty** - No company can delete your account
 
 ### 👥 For Teams
+
 - **Decentralized Teams** - Work without company infrastructure
 - **Transparent History** - Immutable record of all changes
 - **Wallet-Based Access** - Grant/revoke with wallet addresses
 - **Open Source Friendly** - Easy to make public without intermediary
 
 ### 🏢 For Organizations
+
 - **Self-Hosted Governance** - No third-party policy changes
 - **Immutable Audit Trail** - Full history on blockchain
 - **Regulatory Compliance** - Permanent, auditable records
 - **Data Sovereignty** - Control where your data is stored
 
 ### 🌍 For Web3 Projects
+
 - **Native Blockchain** - Integrated with Sui ecosystem
 - **Smart Contracts** - Store code alongside contracts
 - **Decentralized DAO** - Version control for DAO code
@@ -439,6 +476,7 @@ suigit upload
 ## 📖 For Developers
 
 ### Project Structure
+
 ```
 SuigitVol2/
 ├── contracts/sui_git/        # Move smart contracts
@@ -455,6 +493,7 @@ SuigitVol2/
 ```
 
 ### Build and Development
+
 ```bash
 # Install dependencies
 npm install
@@ -494,6 +533,7 @@ UPLOAD_RATE_LIMIT_PER_HOUR=50
 ## 🔗 Smart Contract
 
 The Move smart contract supports:
+
 - Repository creation with owner tracking
 - File upload with Walrus blob ID storage
 - Commit history tracking
@@ -507,12 +547,14 @@ The Move smart contract supports:
 ## 🧪 Testing
 
 Test the interactive menu:
+
 ```bash
 npm run cli
 # Choose options from the menu to test all features
 ```
 
 Test specific commands:
+
 ```bash
 npm run cli create-repo
 npm run cli list
@@ -526,6 +568,7 @@ This project is part of the SuiGit decentralized version control system.
 ## 🤝 Contributing
 
 Contributions welcome! Areas for enhancement:
+
 - Web UI/frontend
 - Additional storage providers beyond Walrus
 - Advance diff/merge capabilities
@@ -533,5 +576,16 @@ Contributions welcome! Areas for enhancement:
 - CI/CD integration hooks
 
 ---
+
+```
+╔════════════════════════════════════════════════════════╗
+║                                                        ║
+║              Thank you for exploring SuiGit!           ║
+║                                                        ║
+║    Decentralized GitHub on Sui Blockchain             ║
+║    🌿 Repositories • 🔐 Privacy • 🚀 Decentralized    ║
+║                                                        ║
+╚════════════════════════════════════════════════════════╝
+```
 
 **Made with ❤️ for decentralized collaboration on Sui**
