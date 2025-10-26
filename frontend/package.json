@@ -1,0 +1,59 @@
+{
+  "name": "suigit",
+  "version": "1.0.3",
+  "description": "Decentralized GitHub on Sui blockchain with Walrus storage integration. Create and manage repositories, branches, and pull requests on-chain with fine-grained privacy control.",
+  "type": "module",
+  "main": "dist/cli.js",
+  "bin": {
+    "suigit": "./dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HDemir23/SuiGitV1"
+  },
+  "keywords": [
+    "sui",
+    "blockchain",
+    "git",
+    "github",
+    "decentralized",
+    "version-control",
+    "walrus",
+    "storage",
+    "repository",
+    "cli",
+    "web3"
+  ],
+  "author": "SuiGit Contributors",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --skipLibCheck --noImplicitAny false",
+    "start": "node dist/index.js",
+    "dev": "ts-node --esm --experimentalEsm src/index.ts",
+    "cli": "node dist/cli.js",
+    "cli:dev": "node --loader ts-node/esm src/cli.ts",
+    "test": "echo \"No tests yet - add tests in future\""
+  },
+  "dependencies": {
+    "@mysten/sui": "^1.43.1",
+    "chalk": "^5.3.0",
+    "commander": "^11.0.0",
+    "dotenv": "^16.3.0",
+    "inquirer": "^9.2.0",
+    "yaml": "^2.3.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
