@@ -115,7 +115,7 @@ UPLOAD_RATE_LIMIT_PER_HOUR=50
 PRIVATE_KEY=suiprivkey1...
 ```
 
-**Security Note:** The `.env` file is NEVER published to npm and should NEVER be committed to git. Add it to `.gitignore`.
+
 
 ## 🚀 Quick Start
 
