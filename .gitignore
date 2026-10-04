@@ -116,3 +116,29 @@ sui.keystore
 #no i am not gay i need ascii styling
 .claude 
 PRESENTATION.md
+
+# --- added by RAf sync 2026-10-04 ---
+.next/
+.expo/
+target/
+.turbo/
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+venv/
+.venv/
+__pycache__/
+*.pyc
+test-ledger/
+.anchor/
+.cache/
+.parcel-cache/
+.vercel/
+.pnpm-store/
+.gradle/
+id.json
+*keypair*.json
+12word*
+*mnemonic*
+.claude/settings.local.json
